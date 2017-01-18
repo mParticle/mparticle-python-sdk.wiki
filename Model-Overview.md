@@ -117,15 +117,15 @@ batch.events = [session_start, session_end]
 Use these events to represent the nuances of inter- and intra-session user-behavior with your app. Install events are crucial to power many attribution integrations and to judge the success of marketing campaigns.
 
 ```python
-install = mparticle.ApplicationStateTransitionEvent.get_install_event()
+install = mparticle.ApplicationStateTransitionEvent.create_install_event()
 install.timestamp_unixtime_ms = example_timestamp
 
-upgrade = mparticle.ApplicationStateTransitionEvent.get_upgrade_event()
+upgrade = mparticle.ApplicationStateTransitionEvent.create_upgrade_event()
 upgrade.timestamp_unixtime_ms = example_timestamp
 
-foreground = mparticle.ApplicationStateTransitionEvent.get_foreground_event()
+foreground = mparticle.ApplicationStateTransitionEvent.create_foreground_event()
 foreground.timestamp_unixtime_ms = example_timestamp
 
-background = mparticle.ApplicationStateTransitionEvent.get_background_event()
+background = mparticle.ApplicationStateTransitionEvent.create_background_event()
 background.timestamp_unixtime_ms = example_timestamp
 ```
