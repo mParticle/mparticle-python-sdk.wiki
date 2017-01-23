@@ -30,22 +30,24 @@ In order to support cross-account access, you must setup an IAM role, and a user
     [See more about how to use the `AssumeRole` API with Boto3 here](https://boto3.readthedocs.io/en/latest/guide/configuration.html#assume-role-provider)
 
 4. Send the full ARN of the role to mParticle, and we will provide you with an SQS URL to use.
+5. Once you have sent in an initial `Batch`, notify mParticle to have the sender ID for your SQS role authenticated for your mParticle Workspace
 
 ### 3. Constructing a `Batch`
 
 SQS data ingestion allows you to send lists of `Batch` objects, or singular `Batch` objects, following the same schema as our HTTP server-to-server API. Use the models provided by the Python SDK to construct your `Batch` objects before serializing them for transmission to AWS.
 
-Set the `api_key` property of each `Batch` to assign it to an mParticle _Input_, as well as the `environment` property:
+**Set the `api_key` property of each `Batch`** to assign it to an mParticle _Input_, as well as the `environment` property:
 
 ```python
 batch = Batch()
+# THIS IS REQUIRED FOR SQS
 batch.api_key = 'REPLACE ME'
 batch.environment = 'development'
 ```
 
-Contact to mParticle's implementation team and consult your mParticle data plan to determine which events, user attributes, device or user identities, and other Batch properties to include in your upload. 
+ - Contact to mParticle's implementation team and consult your mParticle data plan to determine which events, user attributes, device or user identities, and other Batch properties to include in your upload. 
 
-Similar to the mParticle HTTP server-to-server API, you may send a single `Batch` object or a list of `Batch` objects in a single SQS message.
+ - Similar to the mParticle HTTP server-to-server API, you may send a single `Batch` object or a list of `Batch` objects in a single SQS message.
 
 ### 4. Serialize and Transmit to SQS
 
